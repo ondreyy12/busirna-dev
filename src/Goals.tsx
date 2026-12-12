@@ -3,7 +3,7 @@ import {openDB} from 'idb';
 import type {Exercise,Workout} from './types';
 import {pointsFor} from './Stats';
 type Goal={id:string;exerciseId:string;targetKg:number;accepted:boolean;createdAt?:string;source?:'manual'|'suggested'};
-const db=openDB('busirna-dev',1,{upgrade(d){for(const name of ['exercises','workouts','goals'])if(!d.objectStoreNames.contains(name))d.createObjectStore(name,{keyPath:'id'});}});
+const db=openDB('busirna-dev',2,{upgrade(d){for(const name of ['exercises','workouts','goals','plans'])if(!d.objectStoreNames.contains(name))d.createObjectStore(name,{keyPath:'id'});}});
 const getGoals=async():Promise<Goal[]>=>await(await db).getAll('goals');
 const putGoal=async(g:Goal)=>{await(await db).put('goals',g)};
 const deleteGoal=async(id:string)=>{await(await db).delete('goals',id)};

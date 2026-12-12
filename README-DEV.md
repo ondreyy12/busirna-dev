@@ -1,9 +1,9 @@
-# Bušírna DEV 1.1
+# Bušírna DEV 1.2
 
-Úpravy osmi požadavků UX. Databázové schéma zachováno (verze 1, stores exercises/workouts/goals); DEV používá oddělenou databázi `busirna-dev`.
+Čtyři nové funkce: vlastní plány, zobrazení minulého tréninku cviku, poznámky a rozšířené XP/achievementy.
 
-**Nasazení:** Zkopíruj soubory z tohoto balíčku do existujícího projektu `busirna-dev`, nepřepisuj složku `public` ani ikony, které již fungují. Balíček neobsahuje kompletní `public`.
+Databáze `busirna-dev` má verzi 2: původní stores `exercises`, `workouts`, `goals` zůstávají; přibývá `plans`. Záznamy tréninků mají nepovinné `note`. Staré záznamy se zachovají. Záloha nyní zahrnuje i plány, starší zálohy bez plánů lze importovat.
 
-`npm.cmd install` a `npm.cmd run build`, pak commit a push pouze do `busirna-dev`.
+Tento ZIP je zdrojový projekt bez `node_modules`, `dist` a obrázků z `public`. Kopíruj do stávajícího `Busirna - dev` a zachovej složku `public`, `.git` a GitHub Actions workflow. Ostrou Bušírnu neměň.
 
-**Čísla:** Pole lze vymazat při psaní, ale při opuštění neplatné hodnoty se vrátí původní číslo. Dokončená série s nulovou vahou nebo opakováním blokuje dokončení tréninku.
+`npm.cmd run build` před commitem.
