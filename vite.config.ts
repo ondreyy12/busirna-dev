@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react';
 import {VitePWA} from 'vite-plugin-pwa';
 
 export default defineConfig({
-  base:'./',
+  base:'/busirna-dev/',
   plugins:[
     react(),
     VitePWA({
@@ -11,17 +11,17 @@ export default defineConfig({
       injectRegister:'auto',
       includeAssets:['favicon-32.png','apple-touch-icon.png'],
       manifest:{
-        id:'./',
-        name:'Bušírna - tréninkový deník',
-        short_name:'Bušírna',
-        description:'Osobní tréninkový deník pro evidenci cviků, sérií a progresu.',
+        id:'/busirna-dev/',
+        name:'Bušírna DEV - testovací verze',
+        short_name:'Bušírna DEV',
+        description:'TESTOVACÍ VERZE Bušírny pro vývoj a ověřování změn.',
         lang:'cs',
         display:'standalone',
         orientation:'portrait',
-        start_url:'./',
-        scope:'./',
-        theme_color:'#0a0d15',
-        background_color:'#0a0d15',
+        start_url:'/busirna-dev/',
+        scope:'/busirna-dev/',
+        theme_color:'#20120b',
+        background_color:'#20120b',
         icons:[
           {src:'icon-192.png',sizes:'192x192',type:'image/png',purpose:'any'},
           {src:'icon-512.png',sizes:'512x512',type:'image/png',purpose:'any'},
