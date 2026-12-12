@@ -1,0 +1,1 @@
+Bušírna 0.9: Kompletní zdrojový projekt. Před aktualizací exportujte JSON zálohu. Nahraďte soubory ve stávajícím projektu, zachovejte stejnou adresu localhost. npm.cmd install; npm.cmd run build; npm.cmd run dev. Databáze IndexedDB busirna v1 beze změny. Ilustrace cviků jsou orientační. Verze nebyla plně sestavena v tomto prostředí kvůli HTTP 403 při npm install.

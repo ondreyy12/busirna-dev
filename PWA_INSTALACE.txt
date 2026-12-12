@@ -1,0 +1,19 @@
+BUŠÍRNA 1.0 BETA - PWA
+
+Aktualizace na Windows:
+1. V běžící Bušírně exportujte zálohu JSON.
+2. Zastavte server Ctrl+C a zálohujte současnou složku projektu.
+3. Rozbalte tento ZIP do stávající složky Bušírna, potvrďte nahrazení souborů.
+4. npm.cmd install
+5. npm.cmd run build
+6. npm.cmd run dev
+
+PWA a iPhone:
+- PWA instalace a offline režim fungují na HTTPS (nebo localhost při vývoji).
+- Pro iPhone bude třeba projekt nasadit na HTTPS hosting; pak v Safari použijte Sdílet > Přidat na plochu.
+- Offline dostupnost ověřte až po prvním úspěšném načtení aplikace na HTTPS.
+- Záznamy jsou uloženy lokálně v IndexedDB pro konkrétní prohlížeč a origin. Na iPhone je přeneste JSON exportem/importem.
+- Prohlížeč může data vymazat při čištění úložiště, proto pravidelně zálohujte.
+- Obrázky jsou ilustrační, ne ověřený návod na techniku cvičení.
+
+V této verzi se nemění databázové schéma ani funkce tréninků.
