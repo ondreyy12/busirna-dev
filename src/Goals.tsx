@@ -1,12 +1,12 @@
 import {useEffect,useMemo,useState} from 'react';
-import {openDB} from 'idb';
+import {getUserDB} from './userDb';
 import type {Exercise,Workout} from './types';
 import {pointsFor} from './Stats';
 type Goal={id:string;exerciseId:string;targetKg:number;accepted:boolean;createdAt?:string;source?:'manual'|'suggested'};
-const db=openDB('busirna-dev',2,{upgrade(d){for(const name of ['exercises','workouts','goals','plans'])if(!d.objectStoreNames.contains(name))d.createObjectStore(name,{keyPath:'id'});}});
-const getGoals=async():Promise<Goal[]>=>await(await db).getAll('goals');
-const putGoal=async(g:Goal)=>{await(await db).put('goals',g)};
-const deleteGoal=async(id:string)=>{await(await db).delete('goals',id)};
+
+const getGoals=async():Promise<Goal[]>=>await(await getUserDB()).getAll('goals');
+const putGoal=async(g:Goal)=>{await(await getUserDB()).put('goals',g)};
+const deleteGoal=async(id:string)=>{await(await getUserDB()).delete('goals',id)};
 const roundStep=(v:number)=>Math.ceil(v/2.5)*2.5;
 export default function Goals({exercises,workouts}:{exercises:Exercise[];workouts:Workout[]}){
  const [goals,setGoals]=useState<Goal[]>([]);const [ready,setReady]=useState(false);const [error,setError]=useState('');const [expanded,setExpanded]=useState(false);const [exerciseId,setExerciseId]=useState('');const [target,setTarget]=useState('');const [editing,setEditing]=useState<string|null>(null);
