@@ -29,6 +29,14 @@ export default function Plans({exercises,onStart}:{exercises:Exercise[];onStart:
   });
   if(editing&&idsToRemove.has(editing)){setEditing(null);setMessage('Plán byl odstraněn na jiném zařízení.');}
  };
+ const onCloudUpdated=(incoming:TrainingPlan[])=>{
+  const changed=new Map(incoming.map(p=>[p.id,p]));
+  setPlans(old=>old.map(p=>changed.get(p.id)??p));
+  if(editing&&editing!=='new'&&changed.has(editing)){
+   setEditing(null);setEditorRevision(null);
+   setMessage('Plán byl aktualizován na jiném zařízení. Otevři editor znovu.');
+  }
+ };
  const fetchCloud=async(id:string)=>{
   const {data:{user},error:authError}=await supabase.auth.getUser();
   if(authError)throw authError;if(!user)throw Error('Nejsi přihlášen');
@@ -88,7 +96,7 @@ export default function Plans({exercises,onStart}:{exercises:Exercise[];onStart:
  const filtered=available.filter(e=>(group==='Vše'||e.muscleGroup===group)&&e.name.toLocaleLowerCase('cs').includes(query.toLocaleLowerCase('cs'))).sort((a,b)=>a.name.localeCompare(b.name,'cs'));
  const add=(id:string)=>setIds(old=>old.includes(id)?old:[...old,id]);
  return <>
- <PlanCreateSync onDownloaded={incoming=>setPlans(old=>{const merged=[...old];for(const p of incoming)if(!merged.some(x=>x.id===p.id)&&!removedPlanIds.includes(p.id))merged.push(p);return merged})} onRemoved={onCloudRemoved} ignoredIds={removedPlanIds}/>
+ <PlanCreateSync onDownloaded={incoming=>setPlans(old=>{const merged=[...old];for(const p of incoming)if(!merged.some(x=>x.id===p.id)&&!removedPlanIds.includes(p.id))merged.push(p);return merged})} onUpdated={onCloudUpdated} onRemoved={onCloudRemoved} ignoredIds={removedPlanIds}/>
  <div className="screenheading"><small>TVŮJ TRÉNINKOVÝ PROGRAM</small><h1>Moje plány</h1></div>
  <section className="card plans"><button className="primary" onClick={()=>void openEditor()}>+ Vytvořit plán</button>
  {!plans.length&&<p className="muted">Zatím nemáš žádný plán. Vytvoř si vlastní sestavu cviků.</p>}
