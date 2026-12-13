@@ -1,6 +1,5 @@
 import {completePlanSync,planPending,rememberPlanSnapshot,type PlanChange,type PlanSnapshot} from './PlanOutbox';
 import {useEffect,useRef,useState} from 'react';
-import {createPortal} from 'react-dom';
 import {getPlans,putPlan,type TrainingPlan} from './db';
 import {getUserDB} from './userDb';
 import {supabase} from './supabase';
@@ -13,8 +12,6 @@ const same=(a:TrainingPlan,b:TrainingPlan)=>a.name===b.name&&JSON.stringify(a.ex
 export default function PlanCreateSync({onDownloaded,onUpdated,onRemoved,ignoredIds}:Props){
  const [status,setStatus]=useState('Čeká na synchronizaci plánů.');
  const [busy,setBusy]=useState(false);
- const [online,setOnline]=useState(navigator.onLine);
- const [target,setTarget]=useState<HTMLElement|null>(null);
  const running=useRef(false),alive=useRef(true);
  const callbacks=useRef({onDownloaded,onUpdated,onRemoved,ignoredIds});
  callbacks.current={onDownloaded,onUpdated,onRemoved,ignoredIds};
@@ -134,21 +131,18 @@ export default function PlanCreateSync({onDownloaded,onUpdated,onRemoved,ignored
   }catch(e){if(alive.current)setStatus(`Synchronizace plánů selhala: ${e instanceof Error?e.message:String(e)}`);}
   finally{running.current=false;if(alive.current)setBusy(false);}
  }
- useEffect(()=>{setTarget(document.getElementById('plan-sync-advanced'));},[]);
+ useEffect(()=>{
+  window.dispatchEvent(new CustomEvent('busirna:plan-sync-status',{detail:{status,busy}}));
+ },[status,busy]);
+ useEffect(()=>{
+  const manual=()=>void sync();
+  window.addEventListener('busirna:plan-sync-now',manual);
+  return()=>window.removeEventListener('busirna:plan-sync-now',manual);
+ },[]);
  useEffect(()=>{
   alive.current=true;const timer=window.setInterval(()=>void sync(),30000);
-  const focus=()=>void sync();const onlineHandler=()=>{setOnline(true);void sync();};const offlineHandler=()=>setOnline(false);window.addEventListener('focus',focus);window.addEventListener('online',onlineHandler);window.addEventListener('offline',offlineHandler);void sync();
-  return()=>{alive.current=false;window.clearInterval(timer);window.removeEventListener('focus',focus);window.removeEventListener('online',onlineHandler);window.removeEventListener('offline',offlineHandler);};
+  const focus=()=>void sync();window.addEventListener('focus',focus);window.addEventListener('online',focus);void sync();
+  return()=>{alive.current=false;window.clearInterval(timer);window.removeEventListener('focus',focus);window.removeEventListener('online',focus);};
  },[]);
- const error=status.startsWith('Synchronizace plánů selhala')||status.includes('⚠️');
- const label=!online?'📴 Offline':busy?'🔄 Synchronizuji…':error?'⚠️ Chyba synchronizace':'✅ Synchronizováno';
- return target?createPortal(<section className="card" aria-label="Synchronizace plánů">
-  <h3>☁️ Synchronizace plánů</h3>
-  <p role="status">{label}</p>
-  <details><summary>Podrobnosti synchronizace plánů</summary>
-   <p className="muted">Automatická kontrola každých 30 sekund při otevřené aplikaci. Offline změny zůstávají uložené do obnovení připojení.</p>
-   <p>{status}</p>
-   <button type="button" className="outline" disabled={busy||!online} onClick={()=>void sync()}>Synchronizovat nyní</button>
-  </details>
- </section>,target):null;
+ return null;
 }
